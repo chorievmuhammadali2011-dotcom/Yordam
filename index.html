@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b52">
+  <meta name="description" content="YORDAM — платформа взаимопомощи. Помощь начинается с одного шага.">
+  <title>YORDAM — помощь рядом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="YORDAM — главная" id="brandHome">
+      <span class="brand-mark" aria-hidden="true">Y</span>
+      <span>YORDAM</span>
+    </a>
+    <nav class="top-actions" aria-label="Настройки">
+      <label class="sr-only" for="language">Язык</label>
+      <select id="language" class="language-select" aria-label="Выбрать язык">
+        <option value="ru">RU</option><option value="uz">UZ</option><option value="en">EN</option>
+      </select>
+      <button class="icon-button" id="fontToggle" type="button" aria-label="Увеличить размер текста" title="Увеличить текст">A+</button>
+      <button class="icon-button" id="contrastToggle" type="button" aria-label="Включить высокий контраст" title="Высокая контрастность">◐</button>
+      <button class="icon-button" id="readToggle" type="button" aria-label="Озвучить страницу" title="Озвучить страницу">🔊</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">ПЛАТФОРМА ВЗАИМОПОМОЩИ</span>
+        <h1 data-i18n="heroTitle">Помощь начинается<br><span>с одного шага.</span></h1>
+        <p data-i18n="heroText">YORDAM соединяет людей, которым нужна поддержка, с теми, кто готов помочь.</p>
+        <div class="hero-pills">
+          <span>♥ <span data-i18n="free">Бесплатная взаимопомощь</span></span>
+          <span>♿ <span data-i18n="accessible">Удобно для каждого</span></span>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+        <div class="hands-card"><span class="hands-icon">🤝</span><strong>Birgalikda</strong><small>yordam beramiz</small></div>
+        <div class="floating-note note-top">♥ Рядом, когда нужно</div>
+        <div class="floating-note note-bottom">✓ Поддержка сообщества</div>
+      </div>
+    </section>
+
+    <section class="access-banner" aria-label="Доступность">
+      <div class="access-icon" aria-hidden="true">☀</div>
+      <div><strong data-i18n="easyTitle">Нужен простой режим?</strong><p data-i18n="easyText">Крупный текст, понятные шаги и голосовая помощь.</p></div>
+      <button class="button button-light" id="easyToggle" type="button" data-i18n="easyButton">Включить простой режим</button>
+    </section>
+
+    <section class="role-section" id="roles">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="startHere">НАЧНИТЕ ЗДЕСЬ</span>
+        <h2 data-i18n="chooseRole">Что вы хотите сделать?</h2>
+        <p data-i18n="roleText">Выберите подходящий вариант. Мы поможем на каждом шаге.</p>
+      </div>
+      <div class="role-grid">
+        <button class="role-card volunteer-card" id="chooseVolunteer" type="button">
+          <span class="role-emoji" aria-hidden="true">🙌</span>
+          <span class="role-title" data-i18n="wantHelp">Я хочу помогать</span>
+          <span class="role-desc" data-i18n="wantHelpText">Стать волонтёром и откликаться на заявки</span>
+          <span class="role-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="role-card seeker-card" id="chooseSeeker" type="button">
+          <span class="role-emoji" aria-hidden="true">💚</span>
+          <span class="role-title" data-i18n="needHelp">Мне нужна помощь</span>
+          <span class="role-desc" data-i18n="needHelpText">Попросить о помощи для себя или близкого</span>
+          <span class="role-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="operator-strip">
+        <div><strong data-i18n="notSure">Не знаете, что нажать?</strong><span data-i18n="operatorText">Оставьте номер — оператор поможет оформить заявку.</span></div>
+        <button class="button button-outline" id="operatorOpen" type="button">☎ <span data-i18n="callOperator">Связаться с оператором</span></button>
+      </div>
+    </section>
+
+    <section class="workspace hidden" id="workspace" aria-live="polite">
+      <div class="workspace-head">
+        <div><span class="eyebrow" id="workspaceEyebrow">ЛИЧНЫЙ КАБИНЕТ</span><h2 id="workspaceTitle">Добро пожаловать</h2><p id="workspaceSubtitle"></p></div>
+        <button class="button button-outline" id="backHome" type="button">← <span data-i18n="back">На главную</span></button>
+      </div>
+      <div id="workspaceContent"></div>
+    </section>
+
+    <section class="how-section">
+      <div class="section-heading">
+        <span class="eyebrow" data-i18n="simpleSteps">ВСЁ ПРОСТО</span>
+        <h2 data-i18n="howTitle">Как работает YORDAM</h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step"><span>01</span><h3 data-i18n="step1Title">Расскажите</h3><p data-i18n="step1Text">Опишите, какая помощь нужна. Можно написать или сказать голосом.</p></article>
+        <article class="step"><span>02</span><h3 data-i18n="step2Title">Найдём помощника</h3><p data-i18n="step2Text">Подходящие волонтёры получат уведомление о заявке.</p></article>
+        <article class="step"><span>03</span><h3 data-i18n="step3Title">Получите поддержку</h3><p data-i18n="step3Text">После выполнения вы сможете оставить отзыв.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">Y</span><span>YORDAM</span></a>
+    <p data-i18n="footerText">Никто не должен оставаться один на один со своей проблемой.</p>
+    <small>© 2026 YORDAM · MVP demo</small>
+  </footer>
+
+  <dialog class="modal" id="operatorModal">
+    <form method="dialog" class="modal-close-form"><button class="close-button" aria-label="Закрыть">×</button></form>
+    <div class="modal-content">
+      <span class="modal-icon">☎</span><h2 data-i18n="operatorTitle">Помощь оператора</h2>
+      <p data-i18n="operatorDesc">Оставьте имя и номер телефона. В демонстрационной версии заявка сохранится на этом устройстве.</p>
+      <form id="operatorForm" class="form-stack">
+        <label><span data-i18n="yourName">Ваше имя</span><input name="name" required autocomplete="name" placeholder="Например, Азиза"></label>
+        <label><span data-i18n="phone">Номер телефона</span><input name="phone" required type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+        <button class="button button-primary button-full" type="submit" data-i18n="sendRequest">Отправить запрос</button>
+      </form>
+      <p class="demo-note" data-i18n="demoNote">Демо: реальный звонок оператору пока не подключён.</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
